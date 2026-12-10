@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  # Runs on pull requests, before merge. The `main` ruleset requires the
+  # "Build" check, so a change that does not build cannot be merged.
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Validates content/cv/*.yaml against the schema, type-checks, and
+      # writes the static site to out/.
+      - run: pnpm build

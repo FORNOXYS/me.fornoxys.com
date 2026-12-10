@@ -1,0 +1,177 @@
+# English CV. Source of truth for /en/ and README.md.
+# **double asterisks** mark bold text. Dates are "YYYY-MM"; end: null means "present".
+name: Raymond Huang
+altName: 黃暐哲 (HUANG Wei-Che)
+altNameLang: zh-Hant-TW
+role: Cloud and platform engineer
+focus: Infrastructure, SRE, backend systems
+lead: >-
+  For three years I was the only infrastructure engineer at an AI software
+  startup, running 2 products across 6 environments and 3 clouds.
+now: >-
+  Relocating to Kawasaki, Japan. Available from March 2027 for SRE, platform,
+  or cloud engineering roles.
+status:
+  - Relocating to Kawasaki, Kanagawa
+  - Available from March 2027
+  - "Visa: eligible for Engineer/Specialist in Humanities (degree holder; sponsorship required)"
+summary: >-
+  Cloud and platform engineer who joined an AI software startup as its **sole
+  infrastructure engineer** while still an undergraduate, and has run its
+  production systems for 3+ years: **2 products, 6 environments, 3 clouds (AWS,
+  Azure, GCP)**, with **zero major outages**. Built zero-touch CI/CD, delivered
+  a SaaS product into a client's **fully air-gapped data center** as a Forward
+  Deployed Engineer, and set the standards the company's infrastructure team
+  now follows. Codes production backends in **Python**, and in **Rust** for
+  open-source personal projects. Looking for SRE, platform, or cloud
+  engineering roles in Japan.
+highlights:
+  - title: Six environments on AWS, managed in Terraform
+    text: >-
+      Designed, built, and operated 2 products across 6 environments, each
+      running 5+ containerized services on ECS, RDS, ElastiCache, and ECR.
+  - title: Zero-touch CI/CD
+    text: >-
+      Replaced 10–15 minute manual deployments with GitHub Actions pipelines
+      triggered by PR merge or GitHub release.
+  - title: Delivery into an air-gapped data center
+    text: >-
+      Took a SaaS-native product into a client's fully air-gapped data center
+      and had it running in 2–4 weeks from scratch.
+  - title: A smaller attack surface
+    text: >-
+      Replaced publicly exposed SSH with Tailscale ACLs and a managed OpenVPN
+      Access Server; added image scanning and automated TLS issuance.
+experience:
+  - org: Futurenest Inc.
+    start: "2023-04"
+    end: null
+    place: Taipei, Taiwan
+    roles:
+      - title: Field Application Engineer
+        detail: full-time
+        start: "2025-03"
+        end: null
+      - title: R&D Engineer
+        detail: intern, while studying
+        start: "2023-04"
+        end: "2025-03"
+    note: >-
+      Hybrid role across R&D, infrastructure / platform, on-site deployment,
+      and IT; sole infrastructure owner until a dedicated team was formed in
+      2026.
+    points:
+      - >-
+        Designed, built, and operated **2 products across 6 environments**
+        (dev / staging / production ×2), each running **5+ containerized
+        services** on AWS ECS, RDS (PostgreSQL), ElastiCache (Redis), and ECR,
+        managed with **Terraform**.
+      - >-
+        Managed a cloud and AI platform budget of **~NT$300K (~US$9K) per
+        month**, mainly LLM API usage and RDS, plus security monitoring and
+        IaC tooling.
+      - >-
+        Held **on-call** for production with **zero major outages in 3+
+        years**; once diagnosed and fixed a pre-demo production bug remotely
+        while on holiday abroad.
+      - >-
+        Replaced manual deployments (**10–15 min each**, error-prone) with
+        **zero-touch CI/CD** on GitHub Actions, triggered by PR merge or
+        GitHub release; now the default path for every change.
+      - >-
+        As a **Forward Deployed Engineer**, took a SaaS-native product into a
+        client's **fully air-gapped data center** and had it running in **2–4
+        weeks from scratch**, including an nginx / OpenResty reverse proxy for
+        service exposure.
+      - >-
+        Built an event-driven **cross-cloud image sync** (AWS ECR → Azure ACR)
+        and integrated Azure Blob Storage for static and private media.
+      - >-
+        Designed a **compliance-driven region migration** of genialtx.ai from
+        Tokyo (ap-northeast-1) to Taipei (ap-east-2); parts of the design were
+        reused in a later product rebuild.
+      - >-
+        Reduced attack surface by replacing publicly exposed SSH with
+        **Tailscale ACLs** and a managed **AWS OpenVPN Access Server**
+        (official AMI); added ECR / **Amazon Inspector** image scanning and
+        automated TLS issuance (certbot, Let's Encrypt, Cloudflare DNS-01).
+      - >-
+        Supported **ISO 27001** (ISMS) adoption alongside an external
+        consultant, owning asset inventory, technical control implementation,
+        and audit support.
+      - >-
+        When an infrastructure team was formed in 2026, it **adopted the
+        architecture and standards** I had built alone; I remain both
+        direction-setter and hands-on engineer.
+      - >-
+        Earlier, worked as a **full-stack developer** (React / Next.js /
+        Tailwind CSS) and led repository and code structure design; built and
+        ran one product end to end (development, infrastructure, SRE) that
+        served **200+ users** at peak before end of service.
+      - >-
+        Also handled IT procurement, SaaS administration (Claude Teams,
+        Tailscale, Railway), DNS and static hosting on Cloudflare Workers /
+        S3, and internal IT.
+  - org: Taiwan Marketing Research (TMR)
+    title: Marketing Data Science Intern
+    start: "2022-08"
+    end: "2023-04"
+    place: Taipei, Taiwan
+    points:
+      - >-
+        Applied machine learning (**XGBoost, LightGBM**, scikit-learn) to
+        client sales and social media data to support marketing decisions.
+      - >-
+        Wrote programming and data tutorials that helped non-technical
+        marketers use the analysis.
+projects:
+  - name: Fegod
+    summary: Rust Discord bot & webhook gateway (open source, MIT)
+    url: https://github.com/FORNOXYS/Fegod
+    points:
+      - >-
+        Rust (**axum**, Tokio) service in a **6-crate Cargo workspace**:
+        Discord bot with slash commands (bug/feature reports filed as GitHub
+        issues, Lavalink music control), a **webhook gateway** that turns
+        Statuspage and GitHub events into Discord embeds, and a REST API with
+        interactive docs.
+      - >-
+        Next.js 15 frontend; packaged with **Docker Compose** (Postgres,
+        Lavalink) and deployed via **systemd + nginx** with atomic symlink
+        releases and rollback. ~120 commits.
+skills:
+  - group: Cloud
+    items: >-
+      AWS (ECS, EC2, Lambda, API Gateway, S3, ECR, RDS/PostgreSQL,
+      ElastiCache/Redis, ELB, Inspector), Azure (Blob Storage, ACR), GCP,
+      Cloudflare (DNS, Workers)
+  - group: IaC / CI/CD
+    items: Terraform, GitHub Actions, Docker, cross-cloud image pipelines
+  - group: Networking / Security
+    items: >-
+      Tailscale ACLs, OpenVPN Access Server, nginx / OpenResty, TLS
+      automation, image vulnerability scanning, ISO 27001
+  - group: Backend
+    items: >-
+      Python (Django, Celery, FastAPI), Rust (Axum, Tokio, SeaORM,
+      utoipa/OpenAPI; see Fegod)
+  - group: Frontend / Data
+    items: React, Next.js, Tailwind CSS; XGBoost, LightGBM, scikit-learn
+education:
+  - school: National Taiwan University of Science and Technology (NTUST)
+    degree: B.B.A. in Information Management
+    date: Graduated Jun 2025
+publication: >-
+  Hsu, H.-J., **Huang, W.-C.**, et al. (2024). Digital Bionics and Heritage:
+  Achieving Text Usage Habit Replication through Semantic Recognition
+  Technology and Large Language Models. Communications of the CCISA, 30(4),
+  45–52. Second author; a conversational web app that replicates a person's
+  writing style using Llama 3, NLP, and sentiment analysis.
+languages:
+  - name: Chinese
+    level: native
+  - name: English
+    level: professional, TOEIC 790
+  - name: Japanese
+    level: JLPT N4, Jul 2026; currently studying
+extra: []

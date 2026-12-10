@@ -1,0 +1,99 @@
+# 日本語の職務経歴書。/ja/ と README.ja.md の内容ソース。
+# **アスタリスク 2 つ** は太字。日付は "YYYY-MM"、end: null は「現在」。
+name: 黄 暐哲
+altName: HUANG Wei-Che (Raymond Huang)
+altNameLang: en
+role: クラウド／プラットフォームエンジニア
+focus: インフラ、SRE、バックエンド
+lead: >-
+  台湾のAIソフトウェア系スタートアップで唯一のインフラ担当として3年以上、2プロダクト・6環境・3クラウドを運用してきました。
+now: >-
+  神奈川県川崎市に転居予定です。2027年3月以降、SRE／プラットフォーム／クラウドエンジニアとして入社可能です。
+status: []
+summary: >-
+  台湾のAIソフトウェア系スタートアップ（Futurenest Inc.）に大学在学中から参画し、**唯一のインフラ担当**として3年以上本番環境を運用してきました。**2プロダクト・6環境・3クラウド（AWS／Azure／GCP）**の設計・構築・運用を一人で担い、**大規模障害ゼロ**を継続しています。手作業のデプロイを **PRマージ起点のゼロタッチCI/CD** に置き換えたほか、Forward Deployed Engineerとして顧客の**完全オフライン（エアギャップ）環境**へSaaS製品を導入しました。2026年に発足したインフラチームは、私が一人で整備したアーキテクチャと運用規約をそのまま採用しています。今後はSRE／プラットフォーム／クラウドエンジニアとしての就業を希望しています。
+highlights:
+  - title: AWS上の6環境をTerraformで管理
+    text: 2プロダクト×6環境、各環境5つ以上のコンテナサービスをECS・RDS・ElastiCache・ECR上で設計・構築・運用。
+  - title: ゼロタッチCI/CD
+    text: 1回10～15分かかっていた手作業デプロイを、GitHub ActionsによるPRマージ／リリース起点の自動デプロイへ移行。
+  - title: エアギャップ環境への導入
+    text: SaaS前提の製品を顧客の完全オフラインのデータセンターへ導入し、ゼロから2～4週間で稼働。
+  - title: 攻撃面の縮小
+    text: 公開SSHを廃止し、Tailscale ACLとOpenVPN Access Serverに切り替え。イメージスキャンとTLS証明書の自動発行も導入。
+experience:
+  - org: Futurenest Inc.（未來巢科技、台湾・台北）
+    start: "2023-04"
+    end: null
+    place: 台湾・台北
+    roles:
+      - title: フィールドアプリケーションエンジニア
+        detail: 正社員
+        start: "2025-03"
+        end: null
+      - title: R&Dエンジニア
+        detail: インターン、在学中
+        start: "2023-04"
+        end: "2025-03"
+    note: R&D、インフラ／プラットフォーム、顧客環境への導入、社内情報システムを横断して担当。2026年のインフラチーム発足までは唯一のインフラ担当。
+    points:
+      - "**2プロダクト×6環境**（dev／staging／production×2）、各環境5つ以上のコンテナサービスを、AWS ECS・RDS（PostgreSQL）・ElastiCache（Redis）・ECR上で設計・構築・運用。**Terraform** でコード管理。"
+      - クラウドおよびAI関連費用（**月額約30万台湾ドル／約140万円**、主にLLM APIとRDS、ほかセキュリティ監視・IaC関連）を管理。
+      - 本番環境の**オンコール**を担当し、**3年以上大規模障害ゼロ**。海外休暇中にも、顧客デモ直前の本番不具合をリモートで調査・修正。
+      - 1回10～15分かかっていた手作業デプロイを、GitHub ActionsによるPRマージ／リリース起点の**ゼロタッチCI/CD** へ移行し、人為的ミスを解消。
+      - "**Forward Deployed Engineer** として、SaaS前提の製品を顧客の**完全オフラインのデータセンター**へ導入。ゼロから **2～4週間**で稼働させ、nginx／OpenRestyでリバースプロキシを構築。"
+      - イベント駆動の**クラウド間イメージ同期**（AWS ECR → Azure ACR）を構築し、Azure Blob Storageを静的・非公開メディアの保存先として統合。
+      - コンプライアンス要件に基づき、genialtx.aiを東京（ap-northeast-1）から台北（ap-east-2）へ移行する構成を設計。一部は後の製品リビルドでも採用。
+      - 公開SSHを廃止し、**Tailscale ACL** と **AWS OpenVPN Access Server**（公式AMI）の運用に切り替えて攻撃面を縮小。ECR／**Amazon Inspector** によるイメージスキャン、certbot／Let's Encrypt（Cloudflare DNS-01）によるTLS証明書の自動発行を導入。
+      - 外部コンサルタントと協働し、**ISO 27001**（ISMS）導入を支援。資産棚卸し、技術的管理策の実装、監査対応を担当。
+      - 2026年のインフラチーム発足後も、技術方針の決定と実装の両方を担当。
+      - 初期はフルスタック開発（React／Next.js／Tailwind CSS）も担当し、リポジトリ構成とコード設計を主導。うち1プロダクトは開発・インフラ・SREを一貫して担い、サービス終了までにピーク時 **200名以上**が利用。
+      - IT機器・SaaSの選定と購買、アカウント管理（Claude Teams、Tailscale、Railway等）、Cloudflare DNS／Workers・S3でのWeb公開、社内情報システム業務も担当。
+  - org: 台湾行銷研究（Taiwan Marketing Research）
+    title: マーケティング・データサイエンス インターン
+    start: "2022-08"
+    end: "2023-04"
+    place: 台湾・台北
+    points:
+      - XGBoost・LightGBM・scikit-learnを用い、顧客の販売データとSNSデータを分析してマーケティング施策を支援。
+      - 非エンジニア向けにプログラミング・データ活用の教材を作成。
+projects:
+  - name: Fegod
+    summary: Rust製Discord Bot／Webhookゲートウェイ（OSS、MIT）
+    url: https://github.com/FORNOXYS/Fegod
+    points:
+      - Rust（**axum**、Tokio）による **6クレート構成のCargoワークスペース**。Discord Bot（スラッシュコマンド、報告をGitHub Issueとして自動起票、Lavalinkによる音楽再生）、StatuspageとGitHubのイベントをDiscord埋め込みに変換する **Webhookゲートウェイ**、対話型ドキュメント付きREST APIを実装。
+      - フロントエンドはNext.js 15。**Docker Compose**（Postgres、Lavalink）でパッケージ化し、**systemd＋nginx** でデプロイ（シンボリックリンクによるアトミックなリリース切替とロールバック）。約120コミット。
+skills:
+  - group: クラウド
+    items: AWS（ECS、EC2、Lambda、API Gateway、S3、ECR、RDS、ElastiCache、ELB、Inspector）、Azure（Blob Storage、ACR）、GCP、Cloudflare（DNS、Workers）
+  - group: IaC／CI/CD
+    items: Terraform、GitHub Actions、Docker
+  - group: ネットワーク／セキュリティ
+    items: Tailscale ACL、OpenVPN Access Server、nginx／OpenResty、TLS自動化、脆弱性スキャン、ISO 27001
+  - group: バックエンド
+    items: Python（Django、Celery、FastAPI）、Rust（Axum、Tokio、SeaORM、utoipa／個人開発：Fegod）
+  - group: フロントエンド／データ
+    items: React、Next.js、Tailwind CSS／XGBoost、LightGBM、scikit-learn
+education:
+  - school: 国立台湾科技大学（NTUST）管理学院 情報管理学科
+    degree: 学士（経営学）
+    date: 2025年6月 卒業
+publication: >-
+  許皓鈞、**黃暐哲**ほか（2024）「數位仿生與傳承：利用語意辨識技術及大型語言模型達成文字使用習慣複製」『資訊安全通訊』30巻4号、45–52頁。第二著者。Llama 3と感情分析により、チャット履歴から個人の文体を再現するWebアプリを開発。
+languages:
+  - name: 中国語
+    level: 母語
+  - name: 英語
+    level: ビジネスレベル、TOEIC 790
+  - name: 日本語
+    level: JLPT N4、2026年7月合格。現在学習中
+extra:
+  - heading: 希望条件・その他
+    points:
+      - 2027年3月以降入社可能。神奈川県川崎市に転居予定。
+      - 大学卒業により「技術・人文知識・国際業務」の在留資格要件を満たします（ビザスポンサーが必要）。
+      - 社内コミュニケーションは英語が最もスムーズです。日本語は現在も学習を続けています。
+  - heading: 自己PR
+    text: >-
+      リソースが限られた環境で、本番を止めずに仕組みで回すことを強みとしています。一人で6環境を運用するなかで、手作業を自動化し、アクセス経路を絞り、誰が引き継いでも回る規約を残すことを優先してきました。その結果、新設のインフラチームが私の設計をそのまま基盤として採用しています。今後はクラウド基盤とシステム開発の両面で、より大きな規模の信頼性向上に貢献したいと考えています。
