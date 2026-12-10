@@ -1,0 +1,56 @@
+name: Deploy
+
+on:
+  # Every merge to main is a production deploy. The `main` ruleset only lets a
+  # change in through a pull request whose "Build" check passed, so what is
+  # built here has already built once.
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Two deploys must not race: the one that finishes last would win, whichever
+# commit it carried. A running deploy is left to finish; the next one waits.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    # The Cloudflare token is a secret of this environment, not of the
+    # repository, and the environment only accepts runs from main. A workflow
+    # on any other branch cannot read it.
+    environment:
+      name: production
+      url: https://me.fornoxys.com
+    steps:
+      - uses: actions/checkout@v7
+
+      # Version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      # The Pages project is created in FORNOXYS/Infrastructure
+      # (workloads/me/prod); this only uploads into it. `--branch main` is what
+      # makes the upload a production deployment rather than a preview.
+      - name: Upload to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: >-
+          pnpm exec wrangler pages deploy out
+          --project-name fornoxys-me
+          --branch main
+          --commit-hash "$GITHUB_SHA"

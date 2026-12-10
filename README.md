@@ -18,6 +18,23 @@ pnpm start    # serve out/ locally
 `pnpm dev` and `pnpm build` first run `scripts/fonts.mjs`, which copies the
 Chinese and Japanese heading fonts into `public/fonts/` (gitignored).
 
+## Deploying
+
+Merging to `main` deploys. `.github/workflows/deploy.yml` builds the site and
+uploads `out/` to the Cloudflare Pages project `fornoxys-me`, which serves
+`https://me.fornoxys.com`.
+
+- The Pages project, the custom domain, and the DNS record are Terraform in
+  `FORNOXYS/Infrastructure`, under `workloads/me/prod`. Nothing here creates
+  them.
+- The upload uses the `production` environment's secret `CLOUDFLARE_API_TOKEN`
+  (a token with Account → Cloudflare Pages → Edit and nothing else) and its
+  variable `CLOUDFLARE_ACCOUNT_ID`. The environment accepts runs from `main`
+  only.
+- `pnpm-workspace.yaml` keeps the install scripts of `esbuild` and `workerd`
+  switched off. Both arrive with `wrangler`, and uploading static files needs
+  neither.
+
 ## Where things are
 
 | Path | What it holds |
