@@ -18,6 +18,21 @@ pnpm start    # serve out/ locally
 `pnpm dev` and `pnpm build` first run `scripts/fonts.mjs`, which copies the
 Chinese and Japanese heading fonts into `public/fonts/` (gitignored).
 
+## Deploying
+
+Cloudflare Pages builds this repository; nothing here uploads anything.
+
+- A push to `main` is a production deployment to `https://me.fornoxys.com`.
+- A push to any other branch is a preview. Cloudflare comments its address on
+  the pull request.
+- The build is `pnpm build`, output `out/`. Those settings, the Pages project,
+  the domain, and the DNS record are Terraform in `FORNOXYS/Infrastructure`,
+  under `workloads/me/prod`.
+- Node.js comes from `.node-version`, which CI reads too. pnpm comes from
+  `packageManager` in `package.json`.
+
+No Cloudflare credential is stored in this repository.
+
 ## Where things are
 
 | Path | What it holds |
